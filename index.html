@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台球轨迹预测智能体 · Billiards Trajectory Predictor Agent</title>
+  <link rel="preconnect" href="https://dashscope.aliyuncs.com" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-badge">AI Agent · Powered by 阿里云百炼 Qwen</div>
+      <h1>🎱 台球轨迹预测智能体</h1>
+      <p class="subtitle">基于几何物理建模 + 大模型推理，预测击球轨迹、进球概率与走位建议，完整展示推理工作流</p>
+    </header>
+
+    <main class="layout">
+      <!-- 左侧：球桌与交互 -->
+      <section class="panel table-panel">
+        <h2 class="panel-title"><span class="dot"></span>球桌态势 · 点击摆放球位</h2>
+        <div class="canvas-wrap">
+          <canvas id="table" width="760" height="400"></canvas>
+        </div>
+        <div class="place-hint">
+          <span>放置模式：</span>
+          <button class="mode-btn active" data-mode="cue">🤍 母球</button>
+          <button class="mode-btn" data-mode="object">🔴 目标球</button>
+          <span class="tip">在球桌上点击即可摆放</span>
+        </div>
+
+        <div class="controls">
+          <div class="ctrl">
+            <label>目标袋口</label>
+            <select id="pocket">
+              <option value="0">左上角袋</option>
+              <option value="1">中上袋</option>
+              <option value="2">右上角袋</option>
+              <option value="3">左下角袋</option>
+              <option value="4">中下袋</option>
+              <option value="5" selected>右下角袋</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label>击球力度 <span id="powerVal">70</span></label>
+            <input id="power" type="range" min="10" max="100" value="70" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：推理工作流 -->
+      <section class="panel workflow-panel">
+        <h2 class="panel-title"><span class="dot"></span>推理工作流 Reasoning Workflow</h2>
+
+        <div class="apikey-box">
+          <label>DashScope API Key</label>
+          <input id="apiKey" type="password" placeholder="sk-xxxxxx（部署后填入你的 Key）" />
+          <small>Key 仅保存在浏览器本地，不会上传服务器。</small>
+        </div>
+        <div class="model-row">
+          <label>模型</label>
+          <select id="model">
+            <option value="qwen-plus" selected>qwen-plus</option>
+            <option value="qwen3-max">qwen3-max</option>
+            <option value="qwen-vl-plus">qwen-vl-plus</option>
+          </select>
+        </div>
+        <button id="runBtn" class="run-btn">🎯 开始轨迹推理</button>
+
+        <div class="steps" id="steps">
+          <div class="step" data-step="1">
+            <div class="step-icon">1</div>
+            <div class="step-body"><div class="step-name">场景解析</div><div class="step-desc">读取母球、目标球与袋口坐标</div></div>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-icon">2</div>
+            <div class="step-body"><div class="step-name">几何物理建模</div><div class="step-desc">计算假想球、瞄准线与切角</div></div>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-icon">3</div>
+            <div class="step-body"><div class="step-name">大模型推理</div><div class="step-desc">Qwen 分析可行性与走位</div></div>
+          </div>
+          <div class="step" data-step="4">
+            <div class="step-icon">4</div>
+            <div class="step-body"><div class="step-name">轨迹与结果输出</div><div class="step-desc">进球概率、建议与提示</div></div>
+          </div>
+        </div>
+
+        <div class="result" id="result">
+          <div class="result-placeholder">摆放好母球与目标球、选择袋口后，点击「开始轨迹推理」，此处将展示智能体完整推理过程与预测结果。</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>台球轨迹预测智能体 Demo · 部署于 GitHub Pages · 模型由阿里云百炼提供</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
